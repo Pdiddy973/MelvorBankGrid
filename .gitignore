@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+settings.json
+refs/game/
+build/
+layouts/
+*.zip

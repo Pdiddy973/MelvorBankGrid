@@ -77,16 +77,6 @@ dotnet build -c Release -p:GameDir="$PWD/refs/game" -p:OutputPath="$PWD/build/"
 </details>
 
 <details>
-<summary>Making a release</summary>
-
-1. Set `<Version>` in `BankGrid.csproj` and add the changes to `CHANGELOG.md`.
-2. Publish a GitHub release with the tag `v<version>`. Leave the title and description empty: the Build workflow fills them and attaches the zip.
-
-The workflow also uploads to Nexus Mods once the secret `NEXUSMODS_API_KEY` and the variables `NEXUS_MOD_ID` and `NEXUS_FILE_ID` are set. Without `NEXUS_FILE_ID` that part is skipped.
-
-</details>
-
-<details>
 <summary>Reporting a problem</summary>
 
 [Open a bug report](https://github.com/Pdiddy973/MelvorBankGrid/issues/new?template=bug_report.yml) and add `MelvorModLoader.log` from the game folder.

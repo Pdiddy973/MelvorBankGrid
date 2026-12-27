@@ -2,6 +2,8 @@
 
 A mod for Melvor Idle 2 that makes the bank a free grid: any item in any spot, with gaps, and a locked item keeps its spot.
 
+![A bank tab as a free grid: logs, ores, bars and gems each in their own column, with empty spots between them](docs/nexus-main.png)
+
 Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.1.3 or newer.
 
 ## What it does

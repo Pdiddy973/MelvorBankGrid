@@ -17,6 +17,11 @@ Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader)
 - **Show Grid**, in the bank's settings, shows the empty spots in tabs with a free grid only, in every tab, or not at all.
 - **Bank Grid Options**, a window opened from the bank's settings or from the loader's Mods menu (F1), has Show Grid too, and **Grid Color** (a hex color) and **Grid Brightness** (10% to 200%), which change how the grid looks, also while you move an item. Each has a **Reset** button.
 
+<p>
+  <img src="docs/bank-settings.png" alt="The bank's General Options with Show Grid set to Free grid tabs only and a Bank Grid Options row with an Open button" width="420">
+  <img src="docs/bank-grid-options.png" alt="The Bank Grid options window: Show Grid, Grid Color #FFFFFF and Grid Brightness 100%, each with a Reset button" width="440">
+</p>
+
 The game's Sort buttons, and its auto-sort setting, still sort: items that are not locked are lined up without gaps. Lock the ones that are to stay, or switch sorting off for the tab. While you search the bank, the results show as the game lists them.
 
 ## Install

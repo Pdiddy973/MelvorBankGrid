@@ -337,7 +337,8 @@ public sealed class GridView
         _baseRows = Math.Max(Math.Max(_layout.Rows + SpareRows, (int)((_scroll.Size.Y - _grid.ChildMargins.Y) / Step.Y)) + (_foreignDrag ? 0 : _dragGrow), _holdRows);
         // (while a group is dragged, rows for all of it after the last one it can start in: the same for the whole drag,
         // so the grid does not jump; every row after the last item is empty, so the group always fits)
-        int extra = _dragged is { Count: > 1 } group && !_foreignDrag ? (group.Count + fitting - 1) / fitting : 0;
+        // (as tall as the group, or as many rows as it fills when items are pushed on)
+        int extra = _dragged is { Count: > 1 } group && !_foreignDrag ? Math.Max(_layout.Height(group), (group.Count + fitting - 1) / fitting) : 0;
         int rows = _baseRows + extra;
         if (rows != _rows) { _rows = rows; _overlay.QueueRedraw(); }
         Modes(ScrollContainer.ScrollMode.ShowAlways, cols > fitting ? ScrollContainer.ScrollMode.Auto : ScrollContainer.ScrollMode.ShowNever);
@@ -439,9 +440,11 @@ public sealed class GridView
     static List<string> ItemsAt(BankTabInventory? tab, int index)
     {
         if (tab == null || index < 0 || index >= tab.Stacks.Count) return new();
+        string grabbed = tab.Stacks[index].Item.Id;
+        // (the one grabbed first: the group keeps its shape around it)
         return tab.IsStackAtIndexSelected(index) && tab.SelectedStackCount > 1
-            ? tab.Stacks.Where(s => s.IsSelected).Select(s => s.Item.Id).ToList()
-            : new() { tab.Stacks[index].Item.Id };
+            ? tab.Stacks.Where(s => s.IsSelected).Select(s => s.Item.Id).OrderBy(id => id != grabbed).ToList()
+            : new() { grabbed };
     }
 
     /// <summary>The rows a drag added go, except those in view, which go as the view leaves them.</summary>

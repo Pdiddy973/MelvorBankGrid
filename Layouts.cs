@@ -356,7 +356,7 @@ public sealed class Layouts
             }
     }
 
-    /// <summary>Moves items to a spot; a group fills the rows from there, as wide as <paramref name="width"/> (the grid's width, default cols).</summary>
+    /// <summary>Moves items to a spot; a group keeps its shape around the first item, within <paramref name="width"/> columns (the grid's width, default cols).</summary>
     public void Move(BankTabInventory tab, IReadOnlyList<string> items, Cell to, int cols, int? width = null)
     {
         TabLayout layout = Of(tab, cols);

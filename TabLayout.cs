@@ -93,7 +93,10 @@ public sealed class TabLayout
         return Set(item, to);
     }
 
-    /// <summary>Moves several items: the first to this spot (or the next free one), the rest to the free ones after it.</summary>
+    /// <summary>
+    /// Moves several items, keeping their shape: the first to this spot, the rest where they were around it. An item whose
+    /// spot is taken gets the next free one after it.
+    /// </summary>
     public bool MoveGroup(IReadOnlyList<string> items, Cell to, Func<string, bool> stays, int cols)
     {
         List<string> moving = items.Where(i => _cells.ContainsKey(i) && !stays(i)).ToList();
@@ -111,14 +114,30 @@ public sealed class TabLayout
         HashSet<string> leaving = moving.ToHashSet();
         var taken = _items.Where(p => !leaving.Contains(p.Value)).Select(p => p.Key).ToHashSet();
         cols = Math.Max(1, cols);
-        var spots = new List<Cell>(moving.Count);
-        foreach (string _ in moving)
+        var spots = new Cell[moving.Count];
+        if (moving.Count == 0) return spots.ToList();
+        // (each item as far from the first one as it is now; the first is the one grabbed, under the mouse)
+        Cell anchor = items.Count > 0 && _cells.TryGetValue(items[0], out Cell grabbed) ? grabbed : _cells[moving[0]];
+        List<Cell> shape = moving.Select(i => new Cell(_cells[i].Row - anchor.Row, _cells[i].Col - anchor.Col)).ToList();
+        // (the whole shape moved into the grid: not above the top, nor past either side when it fits)
+        int minRow = shape.Min(s => s.Row), minCol = shape.Min(s => s.Col), maxCol = shape.Max(s => s.Col);
+        int row = Math.Max(to.Row, -minRow);
+        int col = Math.Max(Math.Min(to.Col, cols - 1 - maxCol), -minCol);
+        // (in reading order of where they land, so an item pushed on takes the next free spot after its own)
+        foreach (int i in Enumerable.Range(0, moving.Count).OrderBy(i => shape[i].Row).ThenBy(i => shape[i].Col))
         {
-            Cell c = to.Col >= cols ? new Cell(to.Row + 1, 0) : to;
+            Cell c = new(row + shape[i].Row, Math.Clamp(col + shape[i].Col, 0, cols - 1));
             while (taken.Contains(c)) c = c.Col + 1 < cols ? c with { Col = c.Col + 1 } : new Cell(c.Row + 1, 0);
             taken.Add(c);
-            spots.Add(to = c);
+            spots[i] = c;
         }
-        return spots;
+        return spots.ToList();
+    }
+
+    /// <summary>How many rows a group spans, as it is now (it may be pushed down that far when dropped near the top).</summary>
+    public int Height(IReadOnlyList<string> items)
+    {
+        List<int> rows = items.Where(_cells.ContainsKey).Select(i => _cells[i].Row).ToList();
+        return rows.Count == 0 ? 0 : rows.Max() - rows.Min() + 1;
     }
 }

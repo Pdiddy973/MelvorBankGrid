@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Several selected items keep their shape when moved, around the item you grab: a column stays a column, in the preview too. An item whose spot is taken goes to the next free one.
+
 ## 0.1.0 - 2026-12-27
 - The bank is a free grid: drag any item to any spot, leave gaps, and drop an item on another to swap them. A light grid shows where it can go while you drag, and where each of several selected items lands. Hold items at the bottom of the grid to add empty rows below.
 - A locked item keeps its spot: it is not dragged, swapped or sorted away, and the spot waits for it when it runs out.

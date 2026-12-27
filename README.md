@@ -27,7 +27,7 @@ The game's Sort buttons, and its auto-sort setting, still sort: items that are n
 ## Install
 
 1. Install Melvor Mod Loader.
-2. Download `BankGrid-<version>.zip` from [Releases](https://github.com/Pdiddy973/MelvorBankGrid/releases).
+2. Download `BankGrid-<version>.zip` from [Releases](https://github.com/Pdiddy973/MelvorBankGrid/releases) or [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/137).
 3. Extract it into the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). The mod ends up in `mods\BankGrid\BankGrid.dll`.
 
 To uninstall, delete `mods\BankGrid`. The bank goes back to the game's own list, in the same order without the gaps.

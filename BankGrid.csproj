@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>BankGrid</AssemblyName>
     <RootNamespace>BankGrid</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Product>Melvor Idle 2 Bank Grid</Product>
     <AssemblyTitle>Bank Grid</AssemblyTitle>
     <Description>Makes the bank a free grid: any item in any spot, and a locked item keeps its spot (requires Melvor Mod Loader).</Description>

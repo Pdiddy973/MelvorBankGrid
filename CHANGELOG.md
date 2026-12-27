@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 - 2026-12-27
 - Several selected items keep their shape when moved, around the item you grab: a column stays a column, in the preview too. An item whose spot is taken goes to the next free one.
 
 ## 0.1.0 - 2026-12-27

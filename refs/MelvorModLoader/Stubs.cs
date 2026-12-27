@@ -15,6 +15,13 @@ namespace MelvorModLoader
         public string Directory => throw null!;
         public void Log(string message) => throw null!;
         public event Action Frame { add => throw null!; remove => throw null!; }
+        public SceneTree Tree => throw null!;
+        public ModWindow AddWindow(string title, Action toggle, Key defaultKey = Key.None) => throw null!;
+    }
+
+    public sealed class ModWindow
+    {
+        ModWindow() { }
     }
 
     public static class GameAccess

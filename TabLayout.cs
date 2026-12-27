@@ -39,6 +39,12 @@ public sealed class TabLayout
         return true;
     }
 
+    public void Clear()
+    {
+        _cells.Clear();
+        _items.Clear();
+    }
+
     /// <summary>The first free spot from this one on, in reading order, in a grid this many columns wide.</summary>
     public Cell FirstFree(int cols, Cell from = default)
     {
@@ -92,8 +98,27 @@ public sealed class TabLayout
     {
         List<string> moving = items.Where(i => _cells.ContainsKey(i) && !stays(i)).ToList();
         if (moving.Count == 0) return false;
+        List<Cell> spots = GroupSpots(moving, to, stays, cols);
         foreach (string item in moving) Remove(item);
-        foreach (string item in moving) Set(item, to = FirstFree(cols, to));
+        for (int i = 0; i < moving.Count; i++) Set(moving[i], spots[i]);
         return true;
+    }
+
+    /// <summary>Where MoveGroup would put each item that moves, in order, without moving anything (to show it while dragging).</summary>
+    public List<Cell> GroupSpots(IReadOnlyList<string> items, Cell to, Func<string, bool> stays, int cols)
+    {
+        List<string> moving = items.Where(i => _cells.ContainsKey(i) && !stays(i)).ToList();
+        HashSet<string> leaving = moving.ToHashSet();
+        var taken = _items.Where(p => !leaving.Contains(p.Value)).Select(p => p.Key).ToHashSet();
+        cols = Math.Max(1, cols);
+        var spots = new List<Cell>(moving.Count);
+        foreach (string _ in moving)
+        {
+            Cell c = to.Col >= cols ? new Cell(to.Row + 1, 0) : to;
+            while (taken.Contains(c)) c = c.Col + 1 < cols ? c with { Col = c.Col + 1 } : new Cell(c.Row + 1, 0);
+            taken.Add(c);
+            spots.Add(to = c);
+        }
+        return spots;
     }
 }

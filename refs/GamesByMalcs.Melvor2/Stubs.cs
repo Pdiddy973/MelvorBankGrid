@@ -9,6 +9,7 @@ namespace GamesByMalcs.Melvor2
     public class Game
     {
         public bool IsSaveLoaded => throw null!;
+        public Data.DataRegistry<Entities.GameEntity> Entities => throw null!;
     }
 }
 
@@ -29,6 +30,11 @@ namespace GamesByMalcs.Melvor2.Localization
 
 namespace GamesByMalcs.Melvor2.Data
 {
+    public class DataRegistry<T>
+    {
+        public bool TryGetObjectById(string id, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T? instance) => throw null!;
+    }
+
     public abstract class NamespacedObject
     {
         public string Id => throw null!;
@@ -70,6 +76,13 @@ namespace GamesByMalcs.Melvor2.CustomControls
         public string Group => throw null!;
     }
 
+    public class PanelContainerPopup : PanelContainer
+    {
+        public event EventHandler? Closed { add => throw null!; remove => throw null!; }
+        public void Open() => throw null!;
+        public void Close() => throw null!;
+    }
+
     public class ScrollHelper : Node
     {
         public bool VScrollEnabled { get => throw null!; set => throw null!; }
@@ -77,6 +90,7 @@ namespace GamesByMalcs.Melvor2.CustomControls
 
     public abstract class GridScroller<TChild> : Control
     {
+        public int ChildCount { get => throw null!; set => throw null!; }
         public Vector2 ChildMargins { get => throw null!; set => throw null!; }
         public Vector2 ChildSize { get => throw null!; set => throw null!; }
     }
@@ -133,22 +147,45 @@ namespace GamesByMalcs.Melvor2.Components.Inventories
     }
 }
 
+namespace GamesByMalcs.Melvor2.Entities
+{
+    public abstract class GameEntity
+    {
+    }
+}
+
 namespace GamesByMalcs.Melvor2.Entities.Bank
 {
+    public class BankEntity : GameEntity
+    {
+        public BankInventoryComponent Inventory => throw null!;
+    }
+
+    public class BankSettingsView : Node
+    {
+    }
+
     public enum ItemSortingType { Default = 0, Custom = 7 }
 
     public class BankInventoryQuery
     {
+        public BankTabInventory Tab => throw null!;
     }
 
     public class BankTabInventory : Components.Inventories.StackableInventory
     {
+        public string Label { get => throw null!; set => throw null!; }
+        public bool AssociatedTagMatches(Data.Items.Item item) => throw null!;
     }
 
     public class BankInventoryComponent : Components.Inventories.InventoryComponent
     {
         public ReadOnlyCollection<BankTabInventory> InventoryTabs => throw null!;
+        public BankTabInventory SelectedTab { get => throw null!; set => throw null!; }
+        public bool AutoSort { get => throw null!; set => throw null!; }
         public ItemSortingType ItemSortingType { get => throw null!; set => throw null!; }
+        public Dictionary<Data.Items.Item, BankTabInventory> DefaultItemTabs => throw null!;
+        public void SortItemsInTab(BankTabInventory tab) => throw null!;
         public bool TryGetTabForItem(Data.Items.Item item, out BankTabInventory tab) => throw null!;
     }
 

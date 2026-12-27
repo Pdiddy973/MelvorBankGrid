@@ -6,13 +6,16 @@ Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader)
 
 ## What it does
 
-- **Drag an item to any empty spot** and it stays there. Drop it on another item and the two swap. Several selected items move together.
+- **Drag an item to any empty spot** and it stays there. Drop it on another item and the two swap. Several selected items move together. While you drag, a light grid shows where the item can go: empty spots are lit, items to swap with are outlined, and locked ones are dark. With several items, it shows where each one lands. To go further down, hold the items at the bottom of the grid (or just below it): after a moment it adds empty rows and scrolls down with you.
 - **A locked item keeps its spot** (the game's own lock on an item). It cannot be dragged or swapped, and Sort lines the other items up around it. When it runs out, its spot stays empty for it. Right-click that spot to give it up.
 - **An item that is not locked** gives up its spot when it runs out. A new item takes the first free spot.
 - **Every bank tab has its own layout**, and so does every character.
-- **Free grid**, a tick box next to the bank's sort buttons, switches between the free grid and the game's own.
+- **Free grid**, a tick box next to the bank's sort buttons, switches the free grid on for the tab that is open. It is off at first. Turning it off asks first: the tab goes back to the game's normal layout, and its spots and gaps are forgotten.
+- **No manual sort** and **No auto-sort**, the tick boxes after it, keep the game's Sort buttons and its auto-sort out of the tab that is open, with or without the free grid. Every tab has its own choices.
+- **Show Grid**, in the bank's settings, shows the empty spots in tabs with a free grid only, in every tab, or not at all.
+- **Bank Grid Options**, a window opened from the bank's settings or from the loader's Mods menu (F1), has Show Grid too, and **Grid Color** (a hex color) and **Grid Brightness** (10% to 200%), which change how the grid looks, also while you move an item. Each has a **Reset** button.
 
-The game's Sort buttons, and its auto-sort setting, still sort: items that are not locked are lined up without gaps. Lock the ones that are to stay. While you search the bank, the results show as the game lists them.
+The game's Sort buttons, and its auto-sort setting, still sort: items that are not locked are lined up without gaps. Lock the ones that are to stay, or switch sorting off for the tab. While you search the bank, the results show as the game lists them.
 
 ## Install
 
@@ -28,6 +31,8 @@ To uninstall, delete `mods\BankGrid`. The bank goes back to the game's own list,
 The game shows a tab with a pool of item buttons, one after another. The mod makes that grid tall enough to have a button for every item, puts it in a scroll area, and moves each button to the spot its item has. Clicks, selection, tooltips and quantities are still the game's own.
 
 The spots are kept in `mods\BankGrid\layouts\`, one file per character. Nothing is added to the save. The game's own order of a tab follows the grid (row by row), so selecting a range works as it looks. An empty spot does not use bank space.
+
+The game has no id for a bank tab, so the mod knows a tab by its name and items. That way its layout and choices stay with it when you load an older save in which the tabs are in another order.
 
 </details>
 
@@ -69,6 +74,13 @@ dotnet build -c Release -p:GameDir="$PWD/refs/game" -p:OutputPath="$PWD/build/"
 2. Publish a GitHub release with the tag `v<version>`. Leave the title and description empty: the Build workflow fills them and attaches the zip.
 
 The workflow also uploads to Nexus Mods once the secret `NEXUSMODS_API_KEY` and the variables `NEXUS_MOD_ID` and `NEXUS_FILE_ID` are set. Without `NEXUS_FILE_ID` that part is skipped.
+
+</details>
+
+<details>
+<summary>Reporting a problem with moving items</summary>
+
+With the game closed, open `mods\BankGrid\settings.json` and add `"DebugLog": true` (create the file as `{ "DebugLog": true }` if there is none). While you drag items, the mod then writes what the grid does to `mods\BankGrid\drag-debug.log`, started again with every game start. Attach that file to the issue. Remove the line again afterwards.
 
 </details>
 

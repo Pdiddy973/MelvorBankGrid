@@ -15,23 +15,41 @@ files). The mod ends up in mods\BankGrid\BankGrid.dll. Start the game.
 HOW TO USE
 ----------
   - Drag an item to any empty spot. Drop it on another item to swap the two. Several selected
-    items move together.
+    items move together. While you drag, a light grid shows where the item can go, and where
+    each selected item lands; locked spots are dark.
+  - To move items further down, hold them at the bottom of the grid (or just below it): after a
+    moment it adds empty rows and scrolls down with you.
   - Lock an item (the game's own lock) to keep it in its spot: it cannot be dragged or swapped,
     and Sort lines the others up around it. When it runs out, its spot stays empty for it.
     Right-click that spot to give it up.
   - An item that is not locked gives up its spot when it runs out. A new item takes the first
     free spot.
   - Every bank tab and every character has its own layout.
-  - "Free grid", next to the bank's sort buttons, switches to the game's own grid and back.
+  - "Free grid", next to the bank's sort buttons, switches the free grid on for the tab that is
+    open. It is off at first. Turning it off asks first: the tab goes back to the game's normal
+    layout, and its spots and gaps are forgotten.
+  - "No manual sort" and "No auto-sort", after it, keep the game's Sort buttons and its auto-sort
+    out of the tab that is open, with or without the free grid. Every tab has its own choices.
+  - "Show Grid", in the bank's settings, shows the empty spots in tabs with a free grid only, in
+    every tab, or not at all.
+  - "Bank Grid Options", opened from the bank's settings or from the Mods menu (F1), has Show
+    Grid too, and "Grid Color" (a hex color) and "Grid Brightness" (10% to 200%), which change how
+    the grid looks, also while you move an item. Each has a "Reset" button.
 
 The game's Sort buttons, and its auto-sort setting, line up every item that is not locked. Lock
-the ones that are to stay. While you search the bank, results show as the game lists them.
+the ones that are to stay, or switch sorting off for the tab. While you search the bank, results show as the game lists them.
 
 The spots are kept in mods\BankGrid\layouts. Nothing is added to your save.
 
 UNINSTALL
 ---------
 Delete the folder mods\BankGrid. The bank keeps its order, without the gaps.
+
+REPORTING A PROBLEM WITH MOVING ITEMS
+-------------------------------------
+With the game closed, add "DebugLog": true to mods\BankGrid\settings.json (or create the file
+with { "DebugLog": true } in it). While you drag items, the mod then writes what the grid does
+to mods\BankGrid\drag-debug.log. Attach that file to your report, then remove the line again.
 
 LANGUAGES
 ---------

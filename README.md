@@ -2,6 +2,8 @@
 
 A mod for Melvor Idle 2 that makes the bank a free grid: any item in any spot, with gaps, and a locked item keeps its spot.
 
+![Bank Grid: a bank tab with logs, ores, bars and gems each in their own column and empty spots between them, and the Bank Grid options window with Show Grid, Grid Color and Grid Brightness](docs/nexus-main.png)
+
 Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.1.3 or newer.
 
 ## What it does
@@ -14,6 +16,11 @@ Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader)
 - **No manual sort** and **No auto-sort**, the tick boxes after it, keep the game's Sort buttons and its auto-sort out of the tab that is open, with or without the free grid. Every tab has its own choices.
 - **Show Grid**, in the bank's settings, shows the empty spots in tabs with a free grid only, in every tab, or not at all.
 - **Bank Grid Options**, a window opened from the bank's settings or from the loader's Mods menu (F1), has Show Grid too, and **Grid Color** (a hex color) and **Grid Brightness** (10% to 200%), which change how the grid looks, also while you move an item. Each has a **Reset** button.
+
+<p>
+  <img src="docs/bank-settings.png" alt="The bank's General Options with Show Grid set to Free grid tabs only and a Bank Grid Options row with an Open button" width="420">
+  <img src="docs/bank-grid-options.png" alt="The Bank Grid options window: Show Grid, Grid Color #FFFFFF and Grid Brightness 100%, each with a Reset button" width="440">
+</p>
 
 The game's Sort buttons, and its auto-sort setting, still sort: items that are not locked are lined up without gaps. Lock the ones that are to stay, or switch sorting off for the tab. While you search the bank, the results show as the game lists them.
 

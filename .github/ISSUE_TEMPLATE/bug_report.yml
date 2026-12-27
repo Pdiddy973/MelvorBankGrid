@@ -13,7 +13,7 @@ body:
     id: mod
     attributes:
       label: Bank Grid version
-      placeholder: "1.0.0"
+      placeholder: "0.1.0"
     validations:
       required: true
   - type: input
@@ -21,15 +21,15 @@ body:
     attributes:
       label: Game version
       description: Shown on the game's main menu.
-      placeholder: "0.11.7-alpha"
+      placeholder: "0.11.9-alpha.7"
     validations:
       required: true
   - type: input
     id: loader
     attributes:
       label: Melvor Mod Loader version
-      description: The first line of MelvorModLoader.log, for example "Melvor Mod Loader 0.3.0 starting".
-      placeholder: "0.3.0"
+      description: The first line of MelvorModLoader.log, for example "Melvor Mod Loader 0.3.2 starting".
+      placeholder: "0.3.2"
     validations:
       required: true
   - type: textarea
@@ -38,6 +38,12 @@ body:
       label: MelvorModLoader.log
       description: The file is in the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). Paste it here, or the lines that start with [BankGrid].
       render: text
+  - type: textarea
+    id: dragLog
+    attributes:
+      label: drag-debug.log (for a problem with moving items)
+      description: |
+        The drag debug log is off by default. To turn it on, close the game, open mods\BankGrid\settings.json and add "DebugLog": true (if there is no such file, create it with { "DebugLog": true } in it). Start the game and do what goes wrong, then close the game and drag mods\BankGrid\drag-debug.log into this box. Remove the line from settings.json again afterwards.
   - type: input
     id: mods
     attributes:

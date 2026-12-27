@@ -8,3 +8,4 @@
 - "Show Grid" in the bank settings: the empty spots show in tabs with a free grid, in every tab, or not at all.
 - A Bank Grid Options window, opened from the bank settings or the loader's Mods menu: "Grid Color" (a hex color) and "Grid Brightness", each with a Reset button.
 - A tab's layout and choices stay with it when an older save is loaded in which the tabs are in another order.
+- A drag debug log for bug reports, off by default: "DebugLog": true in settings.json turns it on (see the README).

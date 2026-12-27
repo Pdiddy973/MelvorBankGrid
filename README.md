@@ -25,6 +25,8 @@ The game's Sort buttons, and its auto-sort setting, still sort: items that are n
 
 To uninstall, delete `mods\BankGrid`. The bank goes back to the game's own list, in the same order without the gaps.
 
+Tested with Melvor Idle 2 0.11.9-alpha.7 and Melvor Mod Loader 0.3.2.
+
 <details>
 <summary>How it works</summary>
 
@@ -78,9 +80,11 @@ The workflow also uploads to Nexus Mods once the secret `NEXUSMODS_API_KEY` and 
 </details>
 
 <details>
-<summary>Reporting a problem with moving items</summary>
+<summary>Reporting a problem</summary>
 
-With the game closed, open `mods\BankGrid\settings.json` and add `"DebugLog": true` (create the file as `{ "DebugLog": true }` if there is none). While you drag items, the mod then writes what the grid does to `mods\BankGrid\drag-debug.log`, started again with every game start. Attach that file to the issue. Remove the line again afterwards.
+[Open a bug report](https://github.com/Pdiddy973/MelvorBankGrid/issues/new?template=bug_report.yml) and add `MelvorModLoader.log` from the game folder.
+
+For a problem with moving items, turn on the drag debug log first. It is off by default. With the game closed, open `mods\BankGrid\settings.json` and add `"DebugLog": true` (create the file as `{ "DebugLog": true }` if there is none). Start the game and do what goes wrong: the mod writes what the grid does while you drag to `mods\BankGrid\drag-debug.log`, started again with every game start. Attach that file to the bug report, then remove the line again.
 
 </details>
 
@@ -93,7 +97,7 @@ The mod uses a few private parts of the game's bank page. If a game update chang
 
 ## Made with Claude
 
-This mod was written with the help of Claude, Anthropic's AI assistant.
+This mod was written with the help of Claude, Anthropic's AI assistant, and tested in game by Pdiddy973.
 
 ## License
 

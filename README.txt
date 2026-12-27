@@ -45,11 +45,16 @@ UNINSTALL
 ---------
 Delete the folder mods\BankGrid. The bank keeps its order, without the gaps.
 
-REPORTING A PROBLEM WITH MOVING ITEMS
--------------------------------------
-With the game closed, add "DebugLog": true to mods\BankGrid\settings.json (or create the file
-with { "DebugLog": true } in it). While you drag items, the mod then writes what the grid does
-to mods\BankGrid\drag-debug.log. Attach that file to your report, then remove the line again.
+REPORTING A PROBLEM
+-------------------
+Open a bug report at https://github.com/Pdiddy973/MelvorBankGrid/issues and add
+MelvorModLoader.log from the game folder.
+
+For a problem with moving items, turn on the drag debug log first (it is off by default): with
+the game closed, add "DebugLog": true to mods\BankGrid\settings.json (or create the file with
+{ "DebugLog": true } in it). Start the game and do what goes wrong; the mod writes what the grid
+does to mods\BankGrid\drag-debug.log. Attach that file to the bug report, then remove the line
+again.
 
 LANGUAGES
 ---------
@@ -57,7 +62,12 @@ The mod's texts follow the game's language when the lang folder has a file for i
 English otherwise. To pick another language, put its code (de, fr, pt-BR...) in a file
 language.txt in mods\BankGrid.
 
-This mod was written with the help of Claude, Anthropic's AI assistant.
+TESTED WITH
+-----------
+Melvor Idle 2 0.11.9-alpha.7 and Melvor Mod Loader 0.3.2.
+
+This mod was written with the help of Claude, Anthropic's AI assistant, and tested in game by
+Pdiddy973.
 
 Source and license (MIT): https://github.com/Pdiddy973/MelvorBankGrid
 Not affiliated with Games by Malcs or Jagex; includes none of the game's files.

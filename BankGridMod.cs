@@ -37,6 +37,10 @@ public class BankGridMod : IMod
     BankInventoryComponent? _bank;
     Layouts? _layouts;
     GridView? _view;
+    /// <summary>The free grid of every bank page that is still there: a page never gets a second one.</summary>
+    readonly List<GridView> _views = new();
+    /// <summary>The bank page the free grid was last put in.</summary>
+    BankInventoryComponentView? _page;
     /// <summary>A bank page that just opened and has no free grid yet.</summary>
     BankInventoryComponentView? _newPage;
     CheckBox? _box;
@@ -145,6 +149,8 @@ public class BankGridMod : IMod
         Open(bank);
         if (_bank == null) return;
         AddSetting();
+        // (an older page may still be in the tree: the one in use stays in use for as long as it shows this bank)
+        if (_page != null && GodotObject.IsInstanceValid(_page) && _page.IsInsideTree() && ShowIn(_page)) return;
         if (GameAccess.FindNode<BankInventoryComponentView>() is { } page) ShowIn(page);
     }
 
@@ -153,7 +159,13 @@ public class BankGridMod : IMod
     {
         if (s_inventory!.GetValue(page) != _bank) return false;
         if ((s_tabView!.GetValue(page) as StackableInventoryView)?.GridScroller is not { } grid) return false;
-        if (_view is not { Alive: true } || _view.Grid != grid) _view = new GridView(grid);
+        if (_view is not { Alive: true } || _view.Grid != grid)
+        {
+            _views.RemoveAll(v => !v.Alive);
+            _view = _views.Find(v => v.Grid == grid);
+            if (_view == null) _views.Add(_view = new GridView(grid));
+        }
+        _page = page;
         _view.Layouts = _layouts!;
         AddBoxes(page);
         return true;

@@ -41,6 +41,9 @@ public sealed class GridView
     const ulong GrowAfterMs = 500;
     /// <summary>The bands at the top and bottom of the view where a drag scrolls it, and the one below it that counts as its bottom.</summary>
     const float EdgeScroll = 36, BelowEdge = 64;
+    /// <summary>How fast a drag scrolls the view at its edges, in pixels per second, and the part of a pixel still to go.</summary>
+    const double EdgeSpeed = 600;
+    double _edgePart;
 
     readonly ItemStackGridScroller _grid;
     readonly ScrollContainer _scroll;
@@ -107,6 +110,7 @@ public sealed class GridView
         _overlay.Draw += DrawTargets;
         grid.Draw += DrawSpots;
         grid.GuiInput += Input;
+        grid.MouseExited += ClearTip;
         grid.SetDragForwarding(Callable.From<Vector2, Variant>(_ => default), Callable.From<Vector2, Variant, bool>(CanDrop), Callable.From<Vector2, Variant>(Drop));
     }
 
@@ -187,6 +191,7 @@ public sealed class GridView
             _drawnVersion = -1;
             _hover = null;
             _holdRows = 0;
+            ClearTip();
             _overlay.QueueRedraw();
             DragLog.Line($"tab shown: {Name(tab)}");
         }
@@ -298,6 +303,7 @@ public sealed class GridView
     {
         DragLog.Line($"free grid {(free ? "on" : "off")}");
         _free = free;
+        ClearTip();
         _hover = null;   // (what is dragged is kept: the tab it started in may come back)
         _overlay.QueueRedraw();
         _tab = null;
@@ -477,14 +483,23 @@ public sealed class GridView
         _edgeSince = 0;
     }
 
+    /// <summary>The whole pixels to scroll in this frame, the same speed at any frame rate (a long hitch does not jump).</summary>
+    int EdgeStep()
+    {
+        _edgePart += EdgeSpeed * Math.Min(_grid.GetProcessDeltaTime(), 0.1);
+        int step = (int)_edgePart;
+        _edgePart -= step;
+        return step;
+    }
+
     void ScrollAtEdges()
     {
         Vector2 mouse = _scroll.GetLocalMousePosition();
         if (mouse.X < 0 || mouse.X > _scroll.Size.X) { _edgeSince = 0; return; }
-        if (mouse.Y < EdgeScroll && mouse.Y > -EdgeScroll) _scroll.ScrollVertical -= 10;
+        if (mouse.Y < EdgeScroll && mouse.Y > -EdgeScroll) _scroll.ScrollVertical -= EdgeStep();
         else if (mouse.Y > DropSize.Y - EdgeScroll && mouse.Y < _scroll.Size.Y + BelowEdge)
         {
-            _scroll.ScrollVertical += 10;
+            _scroll.ScrollVertical += EdgeStep();
             // (held a moment at the bottom of the grid, or just below it, with its end in view: one more empty row each time
             // the view comes within a row of the end, so it scrolls on at its own pace without stopping, and items can go
             // further down; a short pause on the last row to drop there adds none. The wait starts with the end in view, and
@@ -651,8 +666,13 @@ public sealed class GridView
         else if (kept && !Fixed && e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Right })
         {
             _layouts.Free(_tab!, item!);
-            _grid.TooltipText = "";
+            ClearTip();
             _grid.AcceptEvent();
         }
+    }
+
+    void ClearTip()
+    {
+        if (_grid.TooltipText != "") _grid.TooltipText = "";
     }
 }

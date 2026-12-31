@@ -57,6 +57,7 @@ namespace GamesByMalcs.Melvor2.DataStructures
     public class CollectionChangedEventArgs<T> : EventArgs
     {
         public CollectionChangedAction Action => throw null!;
+        public IReadOnlyList<T>? NewItems => throw null!;
     }
 }
 

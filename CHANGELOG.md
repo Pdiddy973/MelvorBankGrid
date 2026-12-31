@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- The game's normal layout no longer shows for a moment when the bank is opened in a tab with a free grid.
+
 ## 0.1.1 - 2026-12-27
 - Several selected items keep their shape when moved, around the item you grab: a column stays a column, in the preview too. An item whose spot is taken goes to the next free one.
 

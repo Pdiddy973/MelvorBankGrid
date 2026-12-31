@@ -51,6 +51,9 @@ public sealed class GridView
     TabLayout? _layout;
     bool _free;
     int _drawnVersion = -1, _rows, _look;
+    /// <summary>How many frames in a row a free tab was hidden because its items have no spots yet, and the most it may be.</summary>
+    int _hidden;
+    const int MaxHidden = 15;
     /// <summary>The rows the grid has without a group's preview: the only ones an item can be dropped in.</summary>
     int _baseRows, _landWidth;
     Vector2 _size;
@@ -155,6 +158,7 @@ public sealed class GridView
     {
         var tab = s_inventory!.GetValue(_grid) as BankTabInventory;
         bool free = !off && tab != null && _layouts.IsFree(tab);
+        if (!free) Hide(false);
         if (free != _free) Switch(free);
         if (lines != _lines || _look != s_look) { _lines = lines; _look = s_look; _grid.QueueRedraw(); _overlay.QueueRedraw(); }
         if (_grid.IsInsideTree()) TrackDrag(tab);
@@ -354,7 +358,11 @@ public sealed class GridView
     /// <summary>Right before the frame is drawn, after the game placed its buttons: each one goes to the spot of its item.</summary>
     public void Place()
     {
-        if (!_free || _layout == null || !_scroll.IsInsideTree() || !_scroll.IsVisibleInTree()) return;
+        if (!_free || !_scroll.IsInsideTree() || !_scroll.IsVisibleInTree()) return;
+        // (a page just opened: nothing rather than the game's own order, but not for long, should it never settle)
+        Hide(_layout == null && _hidden < MaxHidden);
+        if (_layout == null) return;
+        _hidden = 0;
         if (s_inventory!.GetValue(_grid) != _tab) return;   // (a search or another tab since Tick)
         bool isFixed = Fixed;
         foreach (ItemStackButton b in Buttons)
@@ -370,6 +378,15 @@ public sealed class GridView
             b.CanDrag = !isFixed && !stack.IsLocked;
             b.CanDrop = !isFixed && !stack.IsLocked;
         }
+    }
+
+    /// <summary>See-through rather than not Visible, so it still gets its size.</summary>
+    void Hide(bool hide)
+    {
+        if (hide) _hidden++;
+        else if (_layout != null || !_free) _hidden = 0;
+        var look = new Color(1, 1, 1, hide ? 0 : 1);
+        if (_scroll.Modulate != look) _scroll.Modulate = look;
     }
 
     // ---------------------------------------------------------------- moving items

@@ -37,6 +37,8 @@ public class BankGridMod : IMod
     BankInventoryComponent? _bank;
     Layouts? _layouts;
     GridView? _view;
+    /// <summary>A bank page that just opened and has no free grid yet.</summary>
+    BankInventoryComponentView? _newPage;
     CheckBox? _box;
     Control? _settingRow;
     OptionButton? _gridPick;
@@ -76,6 +78,8 @@ public class BankGridMod : IMod
             return;
         }
         ctx.Frame += () => Guard(Tick);
+        // (the game makes a new page each time the bank is opened: waiting for the next Look would show its own grid first)
+        ctx.Tree.NodeAdded += node => { if (node is BankInventoryComponentView page) _newPage = page; };
         try { AddWindow(ctx); }
         catch (Exception e) when (e is MissingMethodException or TypeLoadException) { }   // (a loader older than 0.2.0 has no Mods menu)
         RenderingServer.FramePreDraw += () => { if (_bank != null && _view is { Alive: true } && !GameAccess.IsComputingOffline) Guard(_view.Place); };
@@ -100,7 +104,9 @@ public class BankGridMod : IMod
         if (GameAccess.IsComputingOffline) return;
         _frame++;
         if (_frame % 60 == 0 || _layouts is { SaveNow: true }) _layouts?.Save();
+        if (_newPage != null && (!GodotObject.IsInstanceValid(_newPage) || !_newPage.IsInsideTree())) _newPage = null;
         if (_frame % 15 == 0) Look();
+        if (_newPage != null && _bank != null && ShowIn(_newPage)) _newPage = null;
         if (_frame % 30 == 0) DragLog.Flush();
         bool shown = _view is { Alive: true };
         _layouts?.Update(shown ? _view!.Cols : 0);
@@ -139,11 +145,18 @@ public class BankGridMod : IMod
         Open(bank);
         if (_bank == null) return;
         AddSetting();
-        if (GameAccess.FindNode<BankInventoryComponentView>() is not { } page || s_inventory!.GetValue(page) != bank) return;
-        if ((s_tabView!.GetValue(page) as StackableInventoryView)?.GridScroller is not { } grid) return;
+        if (GameAccess.FindNode<BankInventoryComponentView>() is { } page) ShowIn(page);
+    }
+
+    /// <summary>Puts the free grid and the tick boxes in the bank's page. False while the page does not show this bank (yet).</summary>
+    bool ShowIn(BankInventoryComponentView page)
+    {
+        if (s_inventory!.GetValue(page) != _bank) return false;
+        if ((s_tabView!.GetValue(page) as StackableInventoryView)?.GridScroller is not { } grid) return false;
         if (_view is not { Alive: true } || _view.Grid != grid) _view = new GridView(grid);
         _view.Layouts = _layouts!;
         AddBoxes(page);
+        return true;
     }
 
     void Open(BankInventoryComponent? bank)

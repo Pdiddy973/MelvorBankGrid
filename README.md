@@ -1,38 +1,53 @@
 # Bank Grid
 
-A mod for Melvor Idle 2 that makes the bank a free grid: any item in any spot, with gaps, and a locked item keeps its spot.
-
 ![Bank Grid: a bank tab with logs, ores, bars and gems each in their own column and empty spots between them, and the Bank Grid options window with Show Grid, Grid Color and Grid Brightness](docs/nexus-main.png)
 
-Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.1.3 or newer.
+Makes the bank in Melvor Idle 2 a free grid: any item in any spot, with gaps, and a locked item keeps its spot. It is off at first. Open a bank tab and tick "Free grid" next to the sort buttons to turn it on for that tab.
 
-## What it does
+## Features
 
-- **Drag an item to any empty spot** and it stays there. Drop it on another item and the two swap. Several selected items move together. While you drag, a light grid shows where the item can go: empty spots are lit, items to swap with are outlined, and locked ones are dark. With several items, it shows where each one lands. To go further down, hold the items at the bottom of the grid (or just below it): after a moment it adds empty rows and scrolls down with you.
-- **A locked item keeps its spot** (the game's own lock on an item). It cannot be dragged or swapped, and Sort lines the other items up around it. When it runs out, its spot stays empty for it. Right-click that spot to give it up.
-- **An item that is not locked** gives up its spot when it runs out. A new item takes the first free spot.
-- **Every bank tab has its own layout**, and so does every character.
-- **Free grid**, a tick box next to the bank's sort buttons, switches the free grid on for the tab that is open. It is off at first. Turning it off asks first: the tab goes back to the game's normal layout, and its spots and gaps are forgotten.
-- **No manual sort** and **No auto-sort**, the tick boxes after it, keep the game's Sort buttons and its auto-sort out of the tab that is open, with or without the free grid. Every tab has its own choices.
-- **Show Grid**, in the bank's settings, shows the empty spots in tabs with a free grid only, in every tab, or not at all.
-- **Bank Grid Options**, a window opened from the bank's settings or from the loader's Mods menu (F1), has Show Grid too, and **Grid Color** (a hex color) and **Grid Brightness** (10% to 200%), which change how the grid looks, also while you move an item. Each has a **Reset** button.
+- Drag an item to any empty spot and it stays there. Drop it on another item to swap the two.
+- Move several selected items together and they keep their shape.
+- A light grid shows where items can go while you drag. Hold them at the bottom of the grid to add empty rows.
+- Locked items cannot be dragged, swapped or sorted away. When one runs out, its spot stays empty for it.
+- "No manual sort" and "No auto-sort" keep the game's sorting out of a tab, with or without the free grid.
+- Choose where empty spots show, and change the grid's color and brightness, in Bank Grid Options (bank settings or the Mods menu, F1).
 
 <p>
   <img src="docs/bank-settings.png" alt="The bank's General Options with Show Grid set to Free grid tabs only and a Bank Grid Options row with an Open button" width="420">
   <img src="docs/bank-grid-options.png" alt="The Bank Grid options window: Show Grid, Grid Color #FFFFFF and Grid Brightness 100%, each with a Reset button" width="440">
 </p>
 
-The game's Sort buttons, and its auto-sort setting, still sort: items that are not locked are lined up without gaps. Lock the ones that are to stay, or switch sorting off for the tab. While you search the bank, the results show as the game lists them.
+## Notes
+
+- Every bank tab and every character has its own layout.
+- The game's sorting still lines up items that are not locked, unless you turn it off for the tab.
+- An item that is not locked gives up its spot when it runs out. A new item takes the first free spot.
+- Right-click the empty spot of a locked item to give that spot up.
+- Turning Free grid off forgets that tab's spots and gaps. It asks first.
+- While you search the bank, the results show as the game lists them.
+- Nothing is added to your save.
 
 ## Install
 
-1. Install Melvor Mod Loader.
+1. Install [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.1.3 or newer.
 2. Download `BankGrid-<version>.zip` from [Releases](https://github.com/Pdiddy973/MelvorBankGrid/releases) or [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/137).
 3. Extract it into the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). The mod ends up in `mods\BankGrid\BankGrid.dll`.
+4. Start the game.
 
-To uninstall, delete `mods\BankGrid`. The bank goes back to the game's own list, in the same order without the gaps.
+To uninstall, delete `mods\BankGrid`. The bank keeps its order, without the gaps.
 
-Tested with Melvor Idle 2 0.11.9-alpha.7 and Melvor Mod Loader 0.3.2.
+## Links
+
+- [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/137)
+- [Releases](https://github.com/Pdiddy973/MelvorBankGrid/releases)
+- [Report a problem](https://github.com/Pdiddy973/MelvorBankGrid/issues)
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## More
 
 <details>
 <summary>How it works</summary>
@@ -92,9 +107,9 @@ The mod uses a few private parts of the game's bank page. If a game update chang
 
 </details>
 
-## Made with Claude
+## Credits
 
-This mod was written with the help of Claude, Anthropic's AI assistant, and tested in game by Pdiddy973.
+Made with the help of Claude, Anthropic's AI assistant. Built on Melvor Mod Loader by falorfrozen.
 
 ## License
 

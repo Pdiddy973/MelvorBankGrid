@@ -22,6 +22,8 @@ public enum SortKind { Manual, Auto }
 public sealed class Layouts
 {
     static readonly PropertyInfo? s_locked = typeof(BankInventoryComponent).GetProperty("LockedItems", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+    /// <summary>True when the locked items can be read: without them, the spots kept for them would be given up.</summary>
+    public static bool Supported => s_locked?.PropertyType == typeof(HashSet<Item>);
     static readonly PropertyInfo? s_moving = typeof(BankInventoryComponent).GetProperty("IsMovingItems", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
     static readonly MethodInfo? s_customOrder = typeof(BankInventoryComponent).GetMethod("UpdateCustomSortOrder", BindingFlags.Instance | BindingFlags.NonPublic);
 
@@ -98,7 +100,9 @@ public sealed class Layouts
         for (int i = 0; i < known.Length && contents.Tabs != null; i++)
             // (also when the tab is still empty in this save: its spots would be given up)
             if (known[i] == null || known[i]!.Stacks.Count == 0 && contents.Tabs[i]?.Items is { Count: > 0 }) KeepAbsent(contents, i);
-        if (contents.Tabs == null || !known.SequenceEqual(_order)) _unsaved = true;
+        // (the numbers in the file count from the start, for a tab deleted before the first save)
+        _writtenOrder = contents.Tabs != null && known.SequenceEqual(_order) && _absent.Count == 0;
+        if (!_writtenOrder) _unsaved = true;
         foreach (int number in contents.FreeGrid ?? new())
             if (known.ElementAtOrDefault(number) is { } tab) _free.Add(tab);
         foreach (BankTabInventory tab in _order) Track(tab, _free.Contains(tab) ? FromFile(contents, Array.IndexOf(known, tab), tab) : new TabLayout());
@@ -332,7 +336,8 @@ public sealed class Layouts
         bool autoSort = _bank.AutoSort;
         lock (_gate)
         {
-            if (e.Action == CollectionChangedAction.Add)
+            // (also raised, without new items, when a stack only grows: the game does not sort then)
+            if (e.Action == CollectionChangedAction.Add && e.NewItems is { Count: > 0 })
             {
                 _added = true;
                 // (an item moved from another tab is not sorted in; the sort after an import of a bank setup counts)

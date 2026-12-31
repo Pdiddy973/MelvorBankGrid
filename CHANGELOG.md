@@ -2,6 +2,12 @@
 
 ## Unreleased
 - The game's normal layout no longer shows for a moment when the bank is opened in a tab with a free grid.
+- Several items dragged in a tab with "No auto-sort" no longer jump back when a stack in that tab grows at the same moment.
+- A tab deleted right after loading keeps its layout for an older save that still has it.
+- Holding a drag at the edge of the grid scrolls at the same speed at any frame rate.
+- The "Kept for ..." tooltip no longer stays when another tab or a search is opened.
+- A broken or incomplete language file no longer stops the mod: the next matching language, or English, shows instead.
+- After a game update that changes how locked items are stored, the mod leaves the bank and its saved spots alone.
 
 ## 0.1.1 - 2026-12-27
 - Several selected items keep their shape when moved, around the item you grab: a column stays a column, in the preview too. An item whose spot is taken goes to the next free one.

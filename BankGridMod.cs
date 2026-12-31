@@ -76,7 +76,7 @@ public class BankGridMod : IMod
         _settings.GridBrightness = Math.Clamp(_settings.GridBrightness, MinBrightness, MaxBrightness);
         GridView.SetLook(Color.FromHtml(_settings.GridColor), _settings.GridBrightness);
         if (_settings.DebugLog) DragLog.Start(Path.Combine(ctx.Directory, "drag-debug.log"), ctx.Log);
-        if (!GridView.Supported || s_tabView == null || s_inventory == null)
+        if (!GridView.Supported || !Layouts.Supported || s_tabView == null || s_inventory == null)
         {
             ctx.Log("This game version's bank is not the one this mod knows: the bank stays as it is.");
             return;

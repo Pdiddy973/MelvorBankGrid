@@ -24,15 +24,15 @@ static class Lang
     public static string Code => s_code;
 
     /// <summary>The text in the language in use, or the English when it has none or a wrong one.</summary>
-    public static string T(string en) => s_text.TryGetValue(en, out string? text) && Fits(text, en) ? text : en;
+    public static string T(string en) => s_text.TryGetValue(en, out string? text) && text != null && Fits(text, en) ? text : en;
 
     static Dictionary<string, string> Load(out string code)
     {
         code = "en";
-        try
+        string dir = Path.GetDirectoryName(typeof(Lang).Assembly.Location) ?? "";
+        foreach (string wanted in Wanted(dir))
         {
-            string dir = Path.GetDirectoryName(typeof(Lang).Assembly.Location) ?? "";
-            foreach (string wanted in Wanted(dir))
+            try
             {
                 string file = Path.Combine(dir, "lang", wanted + ".json");
                 if (!File.Exists(file)) continue;
@@ -41,8 +41,8 @@ static class Lang
                 code = wanted;
                 return text;
             }
+            catch (Exception) { }   // (a broken file: the next one, or English)
         }
-        catch (Exception) { }   // (a broken file: English)
         return new Dictionary<string, string>();
     }
 
